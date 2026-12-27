@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>itsjames</title>
-<meta name="claude:search" content="A portfolio page for itsjames covering clothing and decoration advice, design, software, fragrance and audio. Swipe or move the mouse across the first screen and pictures pop up along the way. White page, very large black type and big pictures.">
+<meta name="claude:search" content="A portfolio page for itsjames covering clothing and decoration advice, design, software, fragrance and audio. Swipe or move the mouse across the first screen and pictures pop up along the way. White page, one large name, small type and big pictures.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Clothing and decoration advice, design, software, fragrance and audio by itsjames.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap">
@@ -25,35 +25,32 @@ img,video{display:block;max-width:100%}
 .toggle{min-width:64px;min-height:44px;margin-left:auto;padding:0 4px;border:0;background:none;color:var(--ink);font:500 16px 'Inter Tight',Helvetica,Arial,sans-serif;text-align:right;cursor:pointer}
 .sheet{position:fixed;inset:56px 0 0;z-index:29;display:flex;flex-direction:column;padding:16px;background:#ffffff;overflow:auto}
 .sheet[hidden]{display:none}
-.sheet a{display:flex;align-items:center;min-height:68px;border-bottom:1px solid var(--line);font-size:36px;font-weight:700;letter-spacing:-0.035em;text-decoration:none}
+.sheet a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;text-decoration:none}
 
 .stage{height:210vh;height:210svh}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:480px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .hero-copy{display:flex;flex-direction:column;height:100%;padding:64px 16px 28px}
 .mark{width:100%;padding-bottom:0.13em;font-size:25vw;line-height:0.86;font-weight:800;letter-spacing:-0.055em;white-space:nowrap}
 .mark span{display:inline-block;padding-right:0.055em}
-.lead{max-width:17em;margin-top:8px;font-size:clamp(23px,3vw,40px);line-height:1.14;font-weight:500;letter-spacing:-0.025em;text-wrap:balance}
-.hint{margin-top:auto;font-size:14px;font-weight:500;color:var(--grey)}
+.lead{max-width:24em;margin-top:12px;font-size:15px;line-height:1.45;font-weight:500;text-wrap:balance}
+.hint{margin-top:auto;font-size:13px;font-weight:500;color:var(--grey)}
 .hint .mouse{display:none}
 .trail{position:absolute;inset:0;z-index:5;pointer-events:none}
 .trail img{position:absolute;left:0;top:0;max-width:none;will-change:transform,opacity}
 
 main{padding:0 16px}
-section{padding-top:88px;scroll-margin-top:40px}
-section h2{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:clamp(44px,8vw,104px);line-height:1;font-weight:700;letter-spacing:-0.05em}
-section h2 span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--grey)}
-.statement{max-width:22em;font-size:clamp(28px,3.8vw,52px);line-height:1.12;font-weight:500;letter-spacing:-0.03em}
-.statement + .note{margin-top:20px}
+section{padding-top:96px;scroll-margin-top:40px}
+section h2{margin-bottom:20px;padding-top:12px;border-top:1px solid var(--ink);font-size:14px;line-height:1.3;font-weight:600;letter-spacing:0}
+.statement{max-width:24em;font-size:clamp(20px,2.2vw,28px);line-height:1.3;font-weight:500;letter-spacing:-0.015em}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px 16px}
 .card{min-width:0}
 .art{position:relative;overflow:hidden;background:#f2f2f2}
 .art img{width:100%;height:100%;object-fit:cover}
-.meta{padding-top:12px}
-.meta h3{font-size:19px;font-weight:700;letter-spacing:-0.015em}
-.meta p{max-width:36em;margin-top:2px;font-size:16px;line-height:1.45;color:var(--grey)}
-.note{font-size:14px;color:var(--grey)}
-.meta .note{margin-top:6px;font-size:14px}
-.more-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;padding-top:10px;font-size:13px;line-height:1.45}
+.meta h3{font-size:13px;font-weight:600}
+.meta p{color:var(--grey)}
+.meta .note{margin-left:auto;color:var(--grey)}
+.more-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin:-12px 0 -12px auto;justify-content:flex-end;font-weight:600;text-underline-offset:4px}
 .tall{aspect-ratio:4 / 5}
 .screen{aspect-ratio:3 / 2}
 .screen img{object-fit:contain}
@@ -62,22 +59,18 @@ section h2 span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--grey
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
 .photos img{height:auto;aspect-ratio:2 / 3}
 .band{aspect-ratio:4 / 5}
-.black{aspect-ratio:4 / 5;background:#0c0c0c;color:#ffffff}
-.poster{position:absolute;left:0;bottom:0;padding:24px;font-size:clamp(48px,11vw,150px);line-height:0.96;font-weight:700;letter-spacing:-0.055em}
-.film .art{background:#0c0c0c}
+.film .art{background:#f1efea}
 .film video{width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}
 .play{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 18px;border:0;border-radius:100px;background:rgba(20,20,20,0.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffffff;font:500 14px 'Inter Tight',Helvetica,Arial,sans-serif;cursor:pointer}
-.list{margin-top:44px;list-style:none}
-.list li{padding:16px 0;border-top:1px solid var(--line)}
-.list h3{font-size:18px;font-weight:700}
-.list p{margin-top:2px;font-size:16px;line-height:1.45;color:var(--grey)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:44px;list-style:none}
+.list li{padding:12px 0;border-top:1px solid var(--line);font-size:13px;font-weight:500}
 
 footer{padding:120px 16px 32px}
-footer h2{font-size:clamp(56px,11vw,160px);line-height:0.95;font-weight:700;letter-spacing:-0.055em}
-footer p{margin-top:16px;font-size:17px;color:var(--grey)}
-.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:0 26px;border-radius:100px;background:var(--ink);color:#ffffff;font-size:16px;font-weight:700;text-decoration:none}
+footer h2{padding-top:12px;border-top:1px solid var(--ink);font-size:14px;line-height:1.3;font-weight:600}
+footer p{margin-top:20px;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-0.015em}
+.btn{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:100px;background:var(--ink);color:#ffffff;font-size:14px;font-weight:600;text-decoration:none}
 .btn:hover{background:#333333}
-.small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:88px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--grey)}
+.small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:72px;font-size:13px;color:var(--grey)}
 
 @media (min-width:860px){
 .bar,main{padding-left:32px;padding-right:32px}
@@ -88,9 +81,9 @@ footer p{margin-top:16px;font-size:17px;color:var(--grey)}
 .wide{grid-column:1 / -1}
 .photos{grid-template-columns:repeat(4,minmax(0,1fr))}
 .screen.art{aspect-ratio:3 / 2}
-.band,.black{aspect-ratio:21 / 9}
+.band{aspect-ratio:21 / 9}
 .trio img{aspect-ratio:4 / 5;max-height:70vh}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.list{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px}
 footer{padding-left:32px;padding-right:32px}
 }
 @media (hover:hover) and (pointer:fine){
@@ -116,32 +109,32 @@ html{scroll-behavior:auto}
 <div class="hero-copy">
 <h1 class="mark"><span>itsjames</span></h1>
 <p class="lead">I advise companies on what to wear and how to decorate it.</p>
-<p class="hint"><span class="touch">Swipe across the screen</span><span class="mouse">Move your mouse across the screen</span></p>
+<p class="hint"><span class="touch">Swipe</span><span class="mouse">Move your mouse</span></p>
 </div>
 <div class="trail" aria-hidden="true"></div>
 </div>
 </div>
 <main>
-<section id="clothing" aria-labelledby="clothing-title"><h2 id="clothing-title"><span aria-hidden="true">01</span>Clothing</h2>
-<p class="statement">Garments and suppliers. I know the trade&rsquo;s brands and suppliers well beyond one range, and what each of them offers.</p><p class="note">Wholesale, decoration, advice</p>
+<section id="clothing" aria-labelledby="clothing-title"><h2 id="clothing-title">Clothing</h2>
+<p class="statement">Garments, suppliers and decoration.</p>
 </section>
-<section id="design" aria-labelledby="design-title"><h2 id="design-title"><span aria-hidden="true">02</span>Design</h2>
-<div class="grid"><figure class="card wide film"><div class="art"><video id="film" muted loop playsinline preload="none" poster="assets/brochure-film.jpg" width="1280" height="720" aria-label="A silent film of the Cottonridge 2027 brochure: the cover opens, pages turn and all 48 pages line up"><source src="assets/brochure-film.mp4" type="video/mp4"></video><button type="button" id="play" class="play">Play film</button></div><figcaption class="meta"><h3>Cottonridge trade brochure</h3><p>The 2027 edition. 48 pages, in three ranges: Base, Better and Best.</p><p class="note">Layout and print</p></figcaption></figure><article class="card"><div class="art tall" style=""><img src="assets/aspa.jpg" alt="The aspa logo in white on verdigris green" width="1200" height="1500" loading="lazy" decoding="async"></div><div class="meta"><h3>aspa</h3><p>A clothing brand I&rsquo;m building. Name, logo, colour and type.</p></div></article><article class="card"><div class="art tall" style=""><img src="assets/brocton.jpg" alt="Four pages from the Brocton mini mag: cover, bees, horse riders and trail signs" width="1320" height="1650" loading="lazy" decoding="async"></div><div class="meta"><h3>Brocton mini mag</h3><p>A Cannock Chase social post, laid out like a magazine.</p></div></article><article class="card wide"><div class="art trio" style=""><img src="assets/ai-washed.jpg" alt="Washed hoodies and tees floating against a blue sky, generated with AI" width="402" height="502" loading="lazy" decoding="async"><img src="assets/ai-hoodie.jpg" alt="A woman in a grey hoodie on a plain studio background" width="480" height="600" loading="lazy" decoding="async"><img src="assets/ai-cuff.jpg" alt="Close up of a black sweatshirt cuff and a hand against grey jeans" width="320" height="400" loading="lazy" decoding="async"></div><div class="meta"><h3>AI imagery</h3><p>I&rsquo;d rather shoot it for real. Where that isn&rsquo;t realistic, AI is one of my tools.</p></div></article><article class="card wide"><div class="art photos" style=""><img src="assets/photo-1.jpg" alt="A wooden chair lit by a basement window" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-2.jpg" alt="Looking up a stone staircase towards an arched window" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-3.jpg" alt="A figure silhouetted in a tall doorway of a dark room" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-4.jpg" alt="A house under a large cloud, seen across water and reeds" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-5.jpg" alt="A small figure walking out of a dark stone passage into light" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-6.jpg" alt="Fan vaulting spreading from a single stone column" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-7.jpg" alt="A dark timber roof with hanging lanterns" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-8.jpg" alt="Visitors framed by a tall arched doorway" width="720" height="1080" loading="lazy" decoding="async"></div><div class="meta"><h3>Photography</h3><p>Mostly places and light.</p><p class="note">Fujifilm X-T4</p></div></article></div>
+<section id="design" aria-labelledby="design-title"><h2 id="design-title">Design</h2>
+<div class="grid"><figure class="card wide film"><div class="art"><video id="film" muted loop playsinline preload="none" poster="assets/brochure-film.jpg" width="1920" height="1080" aria-label="A silent film of the Cottonridge 2027 brochure: pages circle the title, then the three ranges and three open spreads"><source src="assets/brochure-film.mp4" type="video/mp4"></video><button type="button" id="play" class="play">Play film</button></div><figcaption class="meta"><h3>Cottonridge</h3><p>Trade brochure 2027</p></figcaption></figure><article class="card"><div class="art tall" style=""><img src="assets/aspa.jpg" alt="The aspa logo in white on verdigris green" width="1200" height="1500" loading="lazy" decoding="async"></div><div class="meta"><h3>aspa</h3><p>Brand identity</p></div></article><article class="card"><div class="art tall" style=""><img src="assets/brocton.jpg" alt="Four pages from the Brocton mini mag: cover, bees, horse riders and trail signs" width="1320" height="1650" loading="lazy" decoding="async"></div><div class="meta"><h3>Brocton mini mag</h3><p>Social</p></div></article><article class="card wide"><div class="art trio" style=""><img src="assets/ai-washed.jpg" alt="Washed hoodies and tees floating against a blue sky, generated with AI" width="402" height="502" loading="lazy" decoding="async"><img src="assets/ai-hoodie.jpg" alt="A woman in a grey hoodie on a plain studio background" width="480" height="600" loading="lazy" decoding="async"><img src="assets/ai-cuff.jpg" alt="Close up of a black sweatshirt cuff and a hand against grey jeans" width="320" height="400" loading="lazy" decoding="async"></div><div class="meta"><h3>AI imagery</h3><p>Where a shoot isn&rsquo;t realistic</p></div></article><article class="card wide"><div class="art photos" style=""><img src="assets/photo-1.jpg" alt="A wooden chair lit by a basement window" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-2.jpg" alt="Looking up a stone staircase towards an arched window" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-3.jpg" alt="A figure silhouetted in a tall doorway of a dark room" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-4.jpg" alt="A house under a large cloud, seen across water and reeds" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-5.jpg" alt="A small figure walking out of a dark stone passage into light" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-6.jpg" alt="Fan vaulting spreading from a single stone column" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-7.jpg" alt="A dark timber roof with hanging lanterns" width="720" height="1080" loading="lazy" decoding="async"><img src="assets/photo-8.jpg" alt="Visitors framed by a tall arched doorway" width="720" height="1080" loading="lazy" decoding="async"></div><div class="meta"><h3>Photography</h3><p>Fujifilm X-T4</p></div></article></div>
 </section>
-<section id="software" aria-labelledby="software-title"><h2 id="software-title"><span aria-hidden="true">03</span>Software</h2>
-<div class="grid"><article class="card wide"><div class="art screen" style="background:#f4f1ea"><img src="assets/app-tripup.jpg" alt="Trip Up showing a map of customer pins, a visit route and the stop list, with made up demo data" width="1600" height="1067" loading="lazy" decoding="async"></div><div class="meta"><h3>Trip Up</h3><p>Plans customer visits on a map, with routes and printed schedules. Our sales team uses it.</p><p class="note">Desktop app, shown with demo data</p></div></article><article class="card"><div class="art screen" style="background:#000000"><img src="assets/app-remembrall.jpg" alt="Remembrall showing a glowing red ball and the number of emails still waiting for a reply" width="1600" height="1067" loading="lazy" decoding="async"></div><div class="meta"><h3>Remembrall</h3><p>Shows what I haven&rsquo;t replied to and what I&rsquo;m waiting on in Outlook, and drafts replies in my style.</p><p class="note">Desktop app, shown with demo data</p></div></article><article class="card"><div class="art screen" style=""><img src="assets/sw-leavers.jpg" alt="The Leavers 2027 flipbook with its customise panel open, showing company detail fields and a logo button" width="1280" height="800" loading="lazy" decoding="async"></div><div class="meta"><h3>Leavers 2027</h3><p>Customers add their logo and details, then download their own copy.</p><p class="note">Website</p><a class="more-link" href="https://james555ck.github.io/Flipbookshare/">Open Leavers 2027</a></div></article><article class="card"><div class="art screen" style=""><img src="assets/sw-brochure.jpg" alt="The brochure flipbook open at two product pages" width="1280" height="800" loading="lazy" decoding="async"></div><div class="meta"><h3>Brochure flipbook</h3><p>All 48 pages of the trade brochure, turning like the printed one.</p><p class="note">Website</p></div></article><article class="card"><div class="art screen" style=""><img src="assets/sw-selvr.jpg" alt="The selvr shop showing colour cards for its perfume layers" width="1280" height="800" loading="lazy" decoding="async"></div><div class="meta"><h3>selvr shop</h3><p>Build a blend from layers or buy a finished scent.</p><p class="note">Website, in progress</p></div></article></div><ul class="list"><li><h3>DecoNetwork converter</h3><p>Turns a product spreadsheet into a DecoNetwork catalogue and lists what&rsquo;s missing.</p></li><li><h3>Stock checker</h3><p>A desktop app for checking stock.</p></li><li><h3>Advocate tracker</h3><p>Follows new advocates through onboarding.</p></li><li><h3>CRM redesign</h3><p>A clickable prototype of a new CRM, with the requirements written up for IT.</p></li><li><h3>Returns portal</h3><p>A prototype that lets customers return items online.</p></li><li><h3>Stitch file app</h3><p>In progress: turns a flat logo into an embroidery file.</p></li></ul>
+<section id="software" aria-labelledby="software-title"><h2 id="software-title">Software</h2>
+<div class="grid"><article class="card wide"><div class="art screen" style="background:#f4f1ea"><img src="assets/app-tripup.jpg" alt="Trip Up showing a map of customer pins, a visit route and the stop list, with made up demo data" width="1600" height="1067" loading="lazy" decoding="async"></div><div class="meta"><h3>Trip Up</h3><p>Our sales team&rsquo;s visit planner</p><p class="note">Demo data</p></div></article><article class="card"><div class="art screen" style="background:#000000"><img src="assets/app-remembrall.jpg" alt="Remembrall showing a glowing red ball and the number of emails still waiting for a reply" width="1600" height="1067" loading="lazy" decoding="async"></div><div class="meta"><h3>Remembrall</h3><p>Email follow ups</p><p class="note">Demo data</p></div></article><article class="card"><div class="art screen" style=""><img src="assets/sw-leavers.jpg" alt="The Leavers 2027 flipbook with its customise panel open, showing company detail fields and a logo button" width="1280" height="800" loading="lazy" decoding="async"></div><div class="meta"><h3>Leavers 2027</h3><p>Add your logo, keep a copy</p><a class="more-link" href="https://james555ck.github.io/Flipbookshare/">Open</a></div></article><article class="card"><div class="art screen" style=""><img src="assets/sw-brochure.jpg" alt="The brochure flipbook open at two product pages" width="1280" height="800" loading="lazy" decoding="async"></div><div class="meta"><h3>Brochure flipbook</h3><p>48 pages online</p></div></article><article class="card"><div class="art screen" style=""><img src="assets/sw-selvr.jpg" alt="The selvr shop showing colour cards for its perfume layers" width="1280" height="800" loading="lazy" decoding="async"></div><div class="meta"><h3>selvr shop</h3><p>In progress</p></div></article></div><ul class="list"><li>DecoNetwork converter</li><li>Stock checker</li><li>Advocate tracker</li><li>CRM redesign</li><li>Returns portal</li><li>Stitch file app</li></ul>
 </section>
-<section id="fragrance" aria-labelledby="fragrance-title"><h2 id="fragrance-title"><span aria-hidden="true">04</span>Fragrance</h2>
-<div class="grid"><article class="card wide"><div class="art band" style="background:#f9af26"><img src="assets/selvr.jpg" alt="The selvr wordmark in black on amber" width="1200" height="1500" loading="lazy" decoding="async"></div><div class="meta"><h3>selvr</h3><p>My made to order perfume house. I compose the formulas myself, from more than 250 aroma materials.</p></div></article></div>
+<section id="fragrance" aria-labelledby="fragrance-title"><h2 id="fragrance-title">Fragrance</h2>
+<div class="grid"><article class="card wide"><div class="art band" style="background:#f9af26"><img src="assets/selvr.jpg" alt="The selvr wordmark in black on amber" width="1200" height="1500" loading="lazy" decoding="async"></div><div class="meta"><h3>selvr</h3><p>Made to order, my own formulas</p></div></article></div>
 </section>
-<section id="audio" aria-labelledby="audio-title"><h2 id="audio-title"><span aria-hidden="true">05</span>Audio</h2>
-<div class="grid"><article class="card wide"><div class="art black" style=""><p class="poster">Over 300<br>tracks made</p></div><div class="meta"><h3>Music</h3><p>Writing, production and guitar.</p></div></article></div>
+<section id="audio" aria-labelledby="audio-title"><h2 id="audio-title">Audio</h2>
+<p class="statement">Over 300 tracks made.</p>
 </section>
 </main>
 <footer>
 <h2>Get in touch</h2>
 <p>Open to freelance work.</p>
-<a class="btn" href="https://instagram.com/itsjamescook">Message me on Instagram</a>
+<a class="btn" href="https://instagram.com/itsjamescook">Instagram</a>
 <div class="small"><span>Cannock, Staffordshire</span><span>&copy; 2026 itsjames</span></div>
 </footer>
 <script>

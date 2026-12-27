@@ -37,33 +37,27 @@ def art(inner, cls="", style=""):
     return f'<div class="art {cls}" style="{style}">{inner}</div>'
 
 
-def section(ident, num, title, inner):
+def section(ident, title, inner):
     return (
         f'<section id="{ident}" aria-labelledby="{ident}-title">'
-        f'<h2 id="{ident}-title"><span aria-hidden="true">{num}</span>{title}</h2>\n'
+        f'<h2 id="{ident}-title">{title}</h2>\n'
         f"{inner}\n</section>\n"
     )
 
 
-# 01 Clothing
-clothing = (
-    '<p class="statement">Garments and suppliers. I know the trade&rsquo;s brands and suppliers well beyond one range, '
-    "and what each of them offers.</p>"
-    '<p class="note">Wholesale, decoration, advice</p>'
-)
+# Clothing
+clothing = '<p class="statement">Garments, suppliers and decoration.</p>'
 
-# 02 Design
+# Design
 film = (
     '<figure class="card wide film">'
     '<div class="art">'
-    '<video id="film" muted loop playsinline preload="none" poster="assets/brochure-film.jpg" width="1280" height="720" '
-    'aria-label="A silent film of the Cottonridge 2027 brochure: the cover opens, pages turn and all 48 pages line up">'
+    '<video id="film" muted loop playsinline preload="none" poster="assets/brochure-film.jpg" width="1920" height="1080" '
+    'aria-label="A silent film of the Cottonridge 2027 brochure: pages circle the title, then the three ranges and three open spreads">'
     '<source src="assets/brochure-film.mp4" type="video/mp4"></video>'
     '<button type="button" id="play" class="play">Play film</button>'
     "</div>"
-    '<figcaption class="meta"><h3>Cottonridge trade brochure</h3>'
-    "<p>The 2027 edition. 48 pages, in three ranges: Base, Better and Best.</p>"
-    '<p class="note">Layout and print</p></figcaption></figure>'
+    '<figcaption class="meta"><h3>Cottonridge</h3><p>Trade brochure 2027</p></figcaption></figure>'
 )
 
 photos = [
@@ -82,9 +76,9 @@ design = (
     '<div class="grid">'
     + film
     + card(art(img("aspa", "The aspa logo in white on verdigris green"), "tall"),
-           "aspa", "A clothing brand I&rsquo;m building. Name, logo, colour and type.")
+           "aspa", "Brand identity")
     + card(art(img("brocton", "Four pages from the Brocton mini mag: cover, bees, horse riders and trail signs"), "tall"),
-           "Brocton mini mag", "A Cannock Chase social post, laid out like a magazine.")
+           "Brocton mini mag", "Social")
     + card(
         art(
             img("ai-washed", "Washed hoodies and tees floating against a blue sky, generated with AI")
@@ -92,10 +86,10 @@ design = (
             + img("ai-cuff", "Close up of a black sweatshirt cuff and a hand against grey jeans"),
             "trio",
         ),
-        "AI imagery", "I&rsquo;d rather shoot it for real. Where that isn&rsquo;t realistic, AI is one of my tools.",
+        "AI imagery", "Where a shoot isn&rsquo;t realistic",
         wide=True,
     )
-    + card(photography, "Photography", "Mostly places and light.", note="Fujifilm X-T4", wide=True)
+    + card(photography, "Photography", "Fujifilm X-T4", wide=True)
     + "</div>"
 )
 
@@ -103,54 +97,38 @@ design = (
 software = (
     '<div class="grid">'
     + card(art(img("app-tripup", "Trip Up showing a map of customer pins, a visit route and the stop list, with made up demo data"), "screen", "background:#f4f1ea"),
-           "Trip Up", "Plans customer visits on a map, with routes and printed schedules. Our sales team uses it.",
-           note="Desktop app, shown with demo data", wide=True)
+           "Trip Up", "Our sales team&rsquo;s visit planner", note="Demo data", wide=True)
     + card(art(img("app-remembrall", "Remembrall showing a glowing red ball and the number of emails still waiting for a reply"), "screen", "background:#000000"),
-           "Remembrall", "Shows what I haven&rsquo;t replied to and what I&rsquo;m waiting on in Outlook, and drafts replies in my style.",
-           note="Desktop app, shown with demo data")
+           "Remembrall", "Email follow ups", note="Demo data")
     + card(art(img("sw-leavers", "The Leavers 2027 flipbook with its customise panel open, showing company detail fields and a logo button"), "screen"),
-           "Leavers 2027", "Customers add their logo and details, then download their own copy.",
-           note="Website",
-           link='<a class="more-link" href="https://james555ck.github.io/Flipbookshare/">Open Leavers 2027</a>')
+           "Leavers 2027", "Add your logo, keep a copy",
+           link='<a class="more-link" href="https://james555ck.github.io/Flipbookshare/">Open</a>')
     + card(art(img("sw-brochure", "The brochure flipbook open at two product pages"), "screen"),
-           "Brochure flipbook", "All 48 pages of the trade brochure, turning like the printed one.", note="Website")
+           "Brochure flipbook", "48 pages online")
     + card(art(img("sw-selvr", "The selvr shop showing colour cards for its perfume layers"), "screen"),
-           "selvr shop", "Build a blend from layers or buy a finished scent.", note="Website, in progress")
+           "selvr shop", "In progress")
     + "</div>"
 )
-MORE = [
-    ("DecoNetwork converter", "Turns a product spreadsheet into a DecoNetwork catalogue and lists what&rsquo;s missing."),
-    ("Stock checker", "A desktop app for checking stock."),
-    ("Advocate tracker", "Follows new advocates through onboarding."),
-    ("CRM redesign", "A clickable prototype of a new CRM, with the requirements written up for IT."),
-    ("Returns portal", "A prototype that lets customers return items online."),
-    ("Stitch file app", "In progress: turns a flat logo into an embroidery file."),
-]
-software += '<ul class="list">' + "".join(f"<li><h3>{n}</h3><p>{d}</p></li>" for n, d in MORE) + "</ul>"
+MORE = ["DecoNetwork converter", "Stock checker", "Advocate tracker", "CRM redesign", "Returns portal", "Stitch file app"]
+software += '<ul class="list">' + "".join(f"<li>{n}</li>" for n in MORE) + "</ul>"
 
-# 04 Fragrance, 05 Audio
+# Fragrance, Audio
 fragrance = (
     '<div class="grid">'
     + card(art(img("selvr", "The selvr wordmark in black on amber"), "band", "background:#f9af26"),
-           "selvr", "My made to order perfume house. I compose the formulas myself, from more than 250 aroma materials.",
-           wide=True)
+           "selvr", "Made to order, my own formulas", wide=True)
     + "</div>"
 )
-audio = (
-    '<div class="grid">'
-    + card(art('<p class="poster">Over 300<br>tracks made</p>', "black"),
-           "Music", "Writing, production and guitar.", wide=True)
-    + "</div>"
-)
+audio = '<p class="statement">Over 300 tracks made.</p>'
 
 SECTIONS = [
-    ("clothing", "01", "Clothing", clothing),
-    ("design", "02", "Design", design),
-    ("software", "03", "Software", software),
-    ("fragrance", "04", "Fragrance", fragrance),
-    ("audio", "05", "Audio", audio),
+    ("clothing", "Clothing", clothing),
+    ("design", "Design", design),
+    ("software", "Software", software),
+    ("fragrance", "Fragrance", fragrance),
+    ("audio", "Audio", audio),
 ]
-links = "".join(f'<a href="#{i}">{t}</a>' for i, _, t, _ in SECTIONS)
+links = "".join(f'<a href="#{i}">{t}</a>' for i, t, _ in SECTIONS)
 links += f'<a href="{INSTAGRAM}">Instagram</a>'
 
 trail = []
@@ -179,35 +157,32 @@ img,video{display:block;max-width:100%}
 .toggle{min-width:64px;min-height:44px;margin-left:auto;padding:0 4px;border:0;background:none;color:var(--ink);font:500 16px 'Inter Tight',Helvetica,Arial,sans-serif;text-align:right;cursor:pointer}
 .sheet{position:fixed;inset:56px 0 0;z-index:29;display:flex;flex-direction:column;padding:16px;background:#ffffff;overflow:auto}
 .sheet[hidden]{display:none}
-.sheet a{display:flex;align-items:center;min-height:68px;border-bottom:1px solid var(--line);font-size:36px;font-weight:700;letter-spacing:-0.035em;text-decoration:none}
+.sheet a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;text-decoration:none}
 
 .stage{height:210vh;height:210svh}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:480px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .hero-copy{display:flex;flex-direction:column;height:100%;padding:64px 16px 28px}
 .mark{width:100%;padding-bottom:0.13em;font-size:25vw;line-height:0.86;font-weight:800;letter-spacing:-0.055em;white-space:nowrap}
 .mark span{display:inline-block;padding-right:0.055em}
-.lead{max-width:17em;margin-top:8px;font-size:clamp(23px,3vw,40px);line-height:1.14;font-weight:500;letter-spacing:-0.025em;text-wrap:balance}
-.hint{margin-top:auto;font-size:14px;font-weight:500;color:var(--grey)}
+.lead{max-width:24em;margin-top:12px;font-size:15px;line-height:1.45;font-weight:500;text-wrap:balance}
+.hint{margin-top:auto;font-size:13px;font-weight:500;color:var(--grey)}
 .hint .mouse{display:none}
 .trail{position:absolute;inset:0;z-index:5;pointer-events:none}
 .trail img{position:absolute;left:0;top:0;max-width:none;will-change:transform,opacity}
 
 main{padding:0 16px}
-section{padding-top:88px;scroll-margin-top:40px}
-section h2{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:clamp(44px,8vw,104px);line-height:1;font-weight:700;letter-spacing:-0.05em}
-section h2 span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--grey)}
-.statement{max-width:22em;font-size:clamp(28px,3.8vw,52px);line-height:1.12;font-weight:500;letter-spacing:-0.03em}
-.statement + .note{margin-top:20px}
+section{padding-top:96px;scroll-margin-top:40px}
+section h2{margin-bottom:20px;padding-top:12px;border-top:1px solid var(--ink);font-size:14px;line-height:1.3;font-weight:600;letter-spacing:0}
+.statement{max-width:24em;font-size:clamp(20px,2.2vw,28px);line-height:1.3;font-weight:500;letter-spacing:-0.015em}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px 16px}
 .card{min-width:0}
 .art{position:relative;overflow:hidden;background:#f2f2f2}
 .art img{width:100%;height:100%;object-fit:cover}
-.meta{padding-top:12px}
-.meta h3{font-size:19px;font-weight:700;letter-spacing:-0.015em}
-.meta p{max-width:36em;margin-top:2px;font-size:16px;line-height:1.45;color:var(--grey)}
-.note{font-size:14px;color:var(--grey)}
-.meta .note{margin-top:6px;font-size:14px}
-.more-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;padding-top:10px;font-size:13px;line-height:1.45}
+.meta h3{font-size:13px;font-weight:600}
+.meta p{color:var(--grey)}
+.meta .note{margin-left:auto;color:var(--grey)}
+.more-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin:-12px 0 -12px auto;justify-content:flex-end;font-weight:600;text-underline-offset:4px}
 .tall{aspect-ratio:4 / 5}
 .screen{aspect-ratio:3 / 2}
 .screen img{object-fit:contain}
@@ -216,22 +191,18 @@ section h2 span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--grey
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
 .photos img{height:auto;aspect-ratio:2 / 3}
 .band{aspect-ratio:4 / 5}
-.black{aspect-ratio:4 / 5;background:#0c0c0c;color:#ffffff}
-.poster{position:absolute;left:0;bottom:0;padding:24px;font-size:clamp(48px,11vw,150px);line-height:0.96;font-weight:700;letter-spacing:-0.055em}
-.film .art{background:#0c0c0c}
+.film .art{background:#f1efea}
 .film video{width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}
 .play{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 18px;border:0;border-radius:100px;background:rgba(20,20,20,0.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffffff;font:500 14px 'Inter Tight',Helvetica,Arial,sans-serif;cursor:pointer}
-.list{margin-top:44px;list-style:none}
-.list li{padding:16px 0;border-top:1px solid var(--line)}
-.list h3{font-size:18px;font-weight:700}
-.list p{margin-top:2px;font-size:16px;line-height:1.45;color:var(--grey)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:44px;list-style:none}
+.list li{padding:12px 0;border-top:1px solid var(--line);font-size:13px;font-weight:500}
 
 footer{padding:120px 16px 32px}
-footer h2{font-size:clamp(56px,11vw,160px);line-height:0.95;font-weight:700;letter-spacing:-0.055em}
-footer p{margin-top:16px;font-size:17px;color:var(--grey)}
-.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:0 26px;border-radius:100px;background:var(--ink);color:#ffffff;font-size:16px;font-weight:700;text-decoration:none}
+footer h2{padding-top:12px;border-top:1px solid var(--ink);font-size:14px;line-height:1.3;font-weight:600}
+footer p{margin-top:20px;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-0.015em}
+.btn{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:100px;background:var(--ink);color:#ffffff;font-size:14px;font-weight:600;text-decoration:none}
 .btn:hover{background:#333333}
-.small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:88px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--grey)}
+.small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:72px;font-size:13px;color:var(--grey)}
 
 @media (min-width:860px){
 .bar,main{padding-left:32px;padding-right:32px}
@@ -242,9 +213,9 @@ footer p{margin-top:16px;font-size:17px;color:var(--grey)}
 .wide{grid-column:1 / -1}
 .photos{grid-template-columns:repeat(4,minmax(0,1fr))}
 .screen.art{aspect-ratio:3 / 2}
-.band,.black{aspect-ratio:21 / 9}
+.band{aspect-ratio:21 / 9}
 .trio img{aspect-ratio:4 / 5;max-height:70vh}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.list{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px}
 footer{padding-left:32px;padding-right:32px}
 }
 @media (hover:hover) and (pointer:fine){
@@ -426,7 +397,7 @@ JS = """
 SEARCH = (
     "A portfolio page for itsjames covering clothing and decoration advice, design, software, fragrance and audio. "
     "Swipe or move the mouse across the first screen and pictures pop up along the way. "
-    "White page, very large black type and big pictures."
+    "White page, one large name, small type and big pictures."
 )
 
 html = f"""<!DOCTYPE html>
@@ -452,17 +423,17 @@ html = f"""<!DOCTYPE html>
 <div class="hero-copy">
 <h1 class="mark"><span>itsjames</span></h1>
 <p class="lead">I advise companies on what to wear and how to decorate it.</p>
-<p class="hint"><span class="touch">Swipe across the screen</span><span class="mouse">Move your mouse across the screen</span></p>
+<p class="hint"><span class="touch">Swipe</span><span class="mouse">Move your mouse</span></p>
 </div>
 <div class="trail" aria-hidden="true"></div>
 </div>
 </div>
 <main>
-{"".join(section(i, n, t, inner) for i, n, t, inner in SECTIONS)}</main>
+{"".join(section(i, t, inner) for i, t, inner in SECTIONS)}</main>
 <footer>
 <h2>Get in touch</h2>
 <p>Open to freelance work.</p>
-<a class="btn" href="{INSTAGRAM}">Message me on Instagram</a>
+<a class="btn" href="{INSTAGRAM}">Instagram</a>
 <div class="small"><span>Cannock, Staffordshire</span><span>&copy; 2026 itsjames</span></div>
 </footer>
 <script>{JS.replace("__TRAIL__", TRAIL)}</script>
