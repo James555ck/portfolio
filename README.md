@@ -2,6 +2,8 @@
 
 The itsjames portfolio. Open `index.html`, or turn on GitHub Pages for the `main` branch to put it online.
 
-- `index.html` is the page.
-- `assets/` holds the pictures.
-- `src/build.py` builds version 2 (run `python3 src/build.py`). Edit the words there.
+- `index.html` is version 3: white page, big name, and pictures that pop up as you swipe across the first screen.
+- `v2.html` is version 2, kept as it was.
+- `assets/` holds the pictures and the brochure film. `assets/trail/` holds the swipe pictures: add, remove or swap files there and rebuild.
+- `src/build_v3.py` builds version 3 (run `python3 src/build_v3.py`). Edit the words there.
+- `src/build.py` builds version 2.

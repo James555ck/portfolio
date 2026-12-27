@@ -1,6 +1,6 @@
 """Builds the itsjames portfolio (version 2) from one list of content.
 
-    python3 src/build.py                       writes index.html
+    python3 src/build.py                       writes v2.html
     python3 src/build.py --canvas FILE         writes the Claude Design artboard
 """
 import json
@@ -364,7 +364,7 @@ else:
 </body>
 </html>
 """.replace("{{accent}}", ACCENT)
-    target = ROOT / "index.html"
+    target = ROOT / "v2.html"
 
 target.write_text(out, encoding="utf-8")
 print("wrote", target, len(out))
