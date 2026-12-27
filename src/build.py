@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOBS = json.loads((ROOT / "src" / "canvas-assets.json").read_text())
 CANVAS = "--canvas" in sys.argv
 ACCENT = "#c4161c"
-HEIGHT = 7394
+HEIGHT = 7512
 
 
 def src(name):
@@ -140,39 +140,44 @@ design = grid(
 # 03 Software
 software = grid(
     card(
+        cover(img("app-tripup", "Trip Up showing a map of customer pins, a visit route and the stop list, with made up demo data"), bg="#f4f1ea"),
+        "Trip Up",
+        "Plans customer visits on a map, with routes and printed schedules. Our sales team uses it.",
+        tags=("Desktop app", "Demo data"),
+        wide=True,
+    ),
+    card(
         cover(
-            img("sw-leavers", "The Leavers 2027 flipbook with its customise panel open, showing company detail fields and a logo button", extra="; object-position: top"),
-            "16 / 9",
+            img("app-remembrall", "Remembrall showing a glowing red ball and the number of emails still waiting for a reply")
+            + img("app-remembrall-list", "Remembrall listing emails waiting for a reply, with made up demo data", extra="; animation-delay: 4s"),
+            bg="#000000",
+            cls="loop duo",
+        ),
+        "Remembrall",
+        "Shows what I haven&rsquo;t replied to and what I&rsquo;m waiting on in Outlook, and drafts replies in my style.",
+        tags=("Desktop app", "Demo data"),
+    ),
+    card(
+        cover(
+            img("sw-leavers", "The Leavers 2027 flipbook with its customise panel open, showing company detail fields and a logo button", "contain"),
+            bg="#ffffff",
         ),
         "Leavers 2027",
         "Customers add their logo and details, then download their own copy.",
         tags=("Website",),
         link=("Open it", "https://james555ck.github.io/Flipbookshare/"),
-        wide=True,
     ),
     card(
-        cover(img("sw-brochure", "The brochure flipbook open at two product pages")),
+        cover(img("sw-brochure", "The brochure flipbook open at two product pages", "contain"), bg="#ffffff"),
         "Brochure flipbook",
         "All 48 pages of the trade brochure, turning like the printed one.",
         tags=("Website",),
     ),
     card(
-        cover(img("sw-selvr", "The selvr shop showing colour cards for its perfume layers")),
+        cover(img("sw-selvr", "The selvr shop showing colour cards for its perfume layers", "contain"), bg="#ffffff"),
         "selvr shop",
         "Build a blend from layers or buy a finished scent.",
         tags=("Website", "In progress"),
-    ),
-    card(
-        poster("Trip Up", "#d0d0d0", "#000000"),
-        "Trip Up",
-        "Plans customer visits on a map, with routes and printed schedules. Our sales team uses it.",
-        tags=("Desktop app",),
-    ),
-    card(
-        poster("Remembrall", "#1f3a5f", "#ffffff"),
-        "Remembrall",
-        "Shows what I haven&rsquo;t replied to and what I&rsquo;m waiting on in Outlook, and drafts replies in my style.",
-        tags=("Desktop app",),
     ),
 )
 MORE = [
@@ -248,6 +253,7 @@ section h2 span{color:#8c8c8c}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px}
 .card{display:flex;flex-direction:column;gap:16px;min-width:0}
 .wide{grid-column:1 / -1}
+.cover{border:1px solid #262626}
 .card h3{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-0.02em;color:#ffffff}
 .card p,.more p{margin-top:6px;max-width:36em;font-size:16px;line-height:1.5}
 .cover{position:relative;overflow:hidden;border-radius:10px}
@@ -256,6 +262,8 @@ section h2 span{color:#8c8c8c}
 .loop img{opacity:0;animation:loop 12s infinite}
 .loop img:first-child{opacity:1}
 @keyframes loop{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
+.duo img{animation:duo 8s infinite}
+@keyframes duo{0%{opacity:0}6%,50%{opacity:1}56%,100%{opacity:0}}
 .trio{display:flex;gap:4px}
 .trio img{position:static;flex:1 1 0;min-width:0}
 .cover .poster{position:absolute;left:0;bottom:0;margin:0;padding:6%;max-width:none;font-size:clamp(40px,7vw,92px);line-height:0.98;font-weight:700;letter-spacing:-0.05em}
@@ -286,7 +294,7 @@ footer{padding-top:88px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.loop img{animation:none}
+.loop img,.duo img{animation:none}
 }
 """
 
