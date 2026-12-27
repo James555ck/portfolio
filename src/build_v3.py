@@ -102,7 +102,7 @@ software = (
            "Remembrall", "Email follow ups", note="Demo data")
     + card(art(img("sw-leavers", "The Leavers 2027 flipbook with its customise panel open, showing company detail fields and a logo button"), "screen"),
            "Leavers 2027", "Add your logo, keep a copy",
-           link='<a class="more-link" href="https://james555ck.github.io/Flipbookshare/">Open</a>')
+           link='<a class="more-link" href="https://james555ck.github.io/Flipbookshare/">Open &#8599;</a>')
     + card(art(img("sw-brochure", "The brochure flipbook open at two product pages"), "screen"),
            "Brochure flipbook", "48 pages online")
     + card(art(img("sw-selvr", "The selvr shop showing colour cards for its perfume layers"), "screen"),
@@ -153,11 +153,11 @@ img,video{display:block;max-width:100%}
 .past .logo,.open .logo{visibility:visible}
 .links{display:none}
 .links a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:15px;font-weight:500;text-decoration:none}
-.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.links a:hover{opacity:0.55}
 .toggle{min-width:64px;min-height:44px;margin-left:auto;padding:0 4px;border:0;background:none;color:var(--ink);font:500 16px 'Inter Tight',Helvetica,Arial,sans-serif;text-align:right;cursor:pointer}
 .sheet{position:fixed;inset:56px 0 0;z-index:29;display:flex;flex-direction:column;padding:16px;background:#ffffff;overflow:auto}
 .sheet[hidden]{display:none}
-.sheet a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;text-decoration:none}
+.sheet a{display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;text-decoration:none}
 
 .stage{height:210vh;height:210svh}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:480px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
@@ -172,7 +172,7 @@ img,video{display:block;max-width:100%}
 
 main{padding:0 16px}
 section{padding-top:96px;scroll-margin-top:40px}
-section h2{margin-bottom:20px;padding-top:12px;border-top:1px solid var(--ink);font-size:14px;line-height:1.3;font-weight:600;letter-spacing:0}
+section h2{margin-bottom:20px;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:0}
 .statement{max-width:24em;font-size:clamp(20px,2.2vw,28px);line-height:1.3;font-weight:500;letter-spacing:-0.015em}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px 16px}
 .card{min-width:0}
@@ -182,7 +182,7 @@ section h2{margin-bottom:20px;padding-top:12px;border-top:1px solid var(--ink);f
 .meta h3{font-size:13px;font-weight:600}
 .meta p{color:var(--grey)}
 .meta .note{margin-left:auto;color:var(--grey)}
-.more-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin:-12px 0 -12px auto;justify-content:flex-end;font-weight:600;text-underline-offset:4px}
+.more-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin:-12px 0 -12px auto;justify-content:flex-end;font-weight:600;text-decoration:none}
 .tall{aspect-ratio:4 / 5}
 .screen{aspect-ratio:3 / 2}
 .screen img{object-fit:contain}
@@ -195,10 +195,10 @@ section h2{margin-bottom:20px;padding-top:12px;border-top:1px solid var(--ink);f
 .film video{width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}
 .play{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 18px;border:0;border-radius:100px;background:rgba(20,20,20,0.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffffff;font:500 14px 'Inter Tight',Helvetica,Arial,sans-serif;cursor:pointer}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:44px;list-style:none}
-.list li{padding:12px 0;border-top:1px solid var(--line);font-size:13px;font-weight:500}
+.list li{padding:8px 0;font-size:13px;font-weight:500}
 
 footer{padding:120px 16px 32px}
-footer h2{padding-top:12px;border-top:1px solid var(--ink);font-size:14px;line-height:1.3;font-weight:600}
+footer h2{font-size:14px;line-height:1.3;font-weight:600}
 footer p{margin-top:20px;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-0.015em}
 .btn{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:100px;background:var(--ink);color:#ffffff;font-size:14px;font-weight:600;text-decoration:none}
 .btn:hover{background:#333333}
