@@ -72,9 +72,27 @@ photos = [
 ]
 photography = art("".join(img(f"photo-{i}", a) for i, a in enumerate(photos, 1)), "photos")
 
+pages = [
+    ("adv-cover", "Brochure cover reading Advocates Programme, Champion Brochure, over a close up of a black collar"),
+    ("adv-showroom", "Brochure page headed Support for your showroom, with a clothing rail, roller banner, wall sign, mug, hangers and window stickers"),
+    ("adv-samples", "Brochure page headed Win orders before you&rsquo;ve even quoted, beside a man in a pale hoodie in a desert landscape"),
+    ("adv-pos", "A close up of a grey hoodie titled Champion Brochure, Request Your POS"),
+]
+advocate = art("".join(img(n, a) for n, a in pages), "pages")
+
+behind = [
+    "A model in a dusty pink hoodie, seen past a video camera and its monitor",
+    "A model in a black zip top while a photographer lines up the shot",
+    "A model in a navy hoodie, seen over a printed sheet held in the foreground",
+    "A model in a navy hoodie on a studio backdrop with a small dog at his feet",
+    "A model in a black hoodie turned away, with a photographer at the edge of the frame",
+]
+bts = art("".join(img(f"bts-{i}", a) for i, a in enumerate(behind, 1)), "bts")
+
 design = (
     '<div class="grid">'
     + film
+    + card(advocate, "Cottonridge", "Advocate programme", wide=True)
     + card(art(img("aspa", "The aspa logo in white on verdigris green"), "tall"),
            "aspa", "Brand identity")
     + card(art(img("brocton", "Four pages from the Brocton mini mag: cover, bees, horse riders and trail signs"), "tall"),
@@ -90,6 +108,7 @@ design = (
         wide=True,
     )
     + card(photography, "Photography", "Fujifilm X-T4", wide=True)
+    + card(bts, "Behind the scenes", "Studio shoot", wide=True)
     + "</div>"
 )
 
@@ -190,6 +209,11 @@ section h2{margin-bottom:20px;font-size:14px;line-height:1.3;font-weight:600;let
 .trio img{flex:1 1 0;min-width:0;height:auto;aspect-ratio:4 / 5}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
 .photos img{height:auto;aspect-ratio:2 / 3}
+.pages{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:none}
+.pages img{height:auto;aspect-ratio:1400 / 989}
+.bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
+.bts img{height:auto;aspect-ratio:2 / 3}
+.bts img:first-child{grid-column:1 / -1}
 .band{aspect-ratio:4 / 5}
 .film .art{background:#f1efea}
 .film video{width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}
@@ -212,6 +236,9 @@ footer p{margin-top:20px;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 20px}
 .wide{grid-column:1 / -1}
 .photos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pages{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bts{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bts img:first-child{grid-column:auto}
 .screen.art{aspect-ratio:3 / 2}
 .band{aspect-ratio:21 / 9}
 .trio img{aspect-ratio:4 / 5;max-height:70vh}
