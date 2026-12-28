@@ -108,9 +108,8 @@ behind = [
 bts = art("".join(img(f"bts-{i}", a) for i, a in enumerate(behind, 1)), "bts")
 
 ai_shots = [
-    ("farm", "A man in a black polo and two tone shorts standing in a farm field"),
-    ("collar", "Close up of the collar on a black polo"),
-    ("farm-crouch", "The same man crouching in the field in wellies, with Prostar set down the side"),
+    ("farm-crouch", "A man in a black polo crouching in a farm field in wellies, with Prostar set down the side"),
+    ("collar-wide", "Close up of the collar on a black polo"),
     ("grey-hood", "Close up of the hood and stitching on a grey hoodie"),
     ("street", "A man in a washed teal sweatshirt on a street with a tram behind"),
     ("sea", "A man in a black polo and pale trousers on rocks by the sea"),
@@ -121,7 +120,52 @@ ai_shots = [
     ("site", "A man in a hard hat and black quarter zip on a building site"),
     ("sage", "A woman in a sage zip hoodie against a mustard wall"),
 ]
-ai = art("".join(img(f"ai-{n}", a) for n, a in ai_shots), "shots")
+ai_more = [
+    ("arcade-man", "A man in a navy zip hoodie in a glass roofed shopping arcade"),
+    ("arcade-woman", "A woman in a turquoise hoodie in a glass roofed shopping arcade"),
+    ("pastel-woman", "A woman in a grey hoodie on a street of pastel coloured houses"),
+    ("pastel-man", "A man in a black zip hoodie on a street of pastel coloured houses"),
+    ("stairs-wide", "A man in a black polo and pale trousers on a steel staircase"),
+    ("burgundy", "A woman in a burgundy hoodie in front of red brick terraces"),
+    ("green-zip", "A man in a green zip hoodie leaning against a brick wall"),
+    ("cream-collar", "Close up of the collar on a cream jacket"),
+    ("jacket", "A man wearing a stone jacket, sitting on a wooden stool behind bare branches"),
+    ("jacket-seated", "A man in a navy overshirt sitting beside a white vase"),
+    ("navy-collar", "Close up of the collar on a navy overshirt"),
+    ("studio-quarter", "A woman in a cream quarter zip in a studio, holding a notebook"),
+    ("site-polo", "A man in a black polo and hard hat holding rolled plans on a building site"),
+    ("wet-street", "A man in a navy hoodie on a rain soaked city street"),
+    ("grey-zip", "A man in a pale grey zip hoodie outside a dark shopfront"),
+    ("pink", "A woman in a washed pink hoodie on a London street"),
+    ("overshirt", "A man in a tan overshirt walking past a wooden chair"),
+    ("washed-hoodie", "A man in a washed charcoal hoodie against a plain wall"),
+    ("fleece", "A man in a black fleece on a sunny street"),
+    ("softshell", "A man in a black softshell jacket in front of a house being built"),
+    ("grey-walk", "A man in a grey zip top walking along a pavement"),
+    ("garden", "A man in a navy zip hoodie walking up a planted path"),
+    ("sofa", "A woman in a washed teal T shirt sitting on a grey sofa"),
+]
+ai_art = [
+    ("art-coast-road", "Vintage print artwork of a pink coast road at sunset"),
+    ("art-lilac", "Vintage print artwork of a lilac garden path"),
+    ("art-lake", "Vintage print artwork of a green lake with an olive tree"),
+    ("art-town", "Vintage print artwork of old town rooftops under a blue sky"),
+    ("art-desert", "Vintage print artwork of a road through red desert cliffs"),
+    ("art-cliffs", "Vintage print artwork of pale cliffs beside the sea"),
+]
+
+
+def shots(items, cls="shots"):
+    return art("".join(img(f"ai-{n}", a, ' class="two"' if n.endswith("-wide") else "") for n, a in items), cls)
+
+
+ai = (
+    shots(ai_shots)
+    + '<details class="extra"><summary>'
+    + f'<span class="shut">Show {len(ai_more) + len(ai_art)} more</span><span class="open">Show fewer</span></summary>'
+    + shots(ai_more) + shots(ai_art, "shots squares")
+    + "</details>"
+)
 
 design = (
     '<div class="grid">'
@@ -228,8 +272,17 @@ section h2{margin-bottom:20px;font-size:14px;line-height:1.3;font-weight:600;let
 .tall{aspect-ratio:4 / 5}
 .screen{aspect-ratio:3 / 2}
 .screen img{object-fit:contain}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:4px;background:none}
 .shots img{height:auto;aspect-ratio:3 / 4}
+.shots img.two{grid-column:span 2;aspect-ratio:3 / 2}
+.squares img{aspect-ratio:1}
+.extra summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;border-radius:100px;background:#f2f2f2;font-size:14px;font-weight:600;list-style:none;cursor:pointer}
+.extra summary::-webkit-details-marker{display:none}
+.extra summary:hover{background:#e8e8e8}
+.extra summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.extra .open,.extra[open] .shut{display:none}
+.extra[open] .open{display:inline}
+.extra .art{margin-top:4px}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
 .photos img{height:auto;aspect-ratio:2 / 3}
 .pages{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:none}
@@ -265,6 +318,8 @@ footer p{margin-top:20px;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter
 .screen.art{aspect-ratio:3 / 2}
 .band{aspect-ratio:21 / 9}
 .shots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shots img.two{aspect-ratio:auto;height:0;min-height:100%}
+.squares{grid-template-columns:repeat(3,minmax(0,1fr))}
 .list{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px}
 footer{padding-left:32px;padding-right:32px}
 }
