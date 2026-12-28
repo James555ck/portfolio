@@ -5,6 +5,8 @@
 White page, one huge name, and pictures that pop up under your finger on the
 first screen. The trail pictures live in assets/trail/.
 """
+import colorsys
+import math
 import pathlib
 
 from PIL import Image
@@ -159,11 +161,49 @@ def shots(items, cls="shots"):
     return art("".join(img(f"ai-{n}", a, ' class="two"' if n.endswith("-wide") else "") for n, a in items), cls)
 
 
+# The deck: every picture once, mixed so neighbours differ. It uses the upright crop of the collar.
+DECK = """farm-crouch collar street arcade-woman art-coast-road sage navy-collar sea pastel-woman overshirt
+art-lake cafe jacket arcade-man site cream-collar van art-lilac pink washed-hoodie red-polo grey-hood burgundy
+studio-quarter art-desert stairs-wide green-zip jacket-seated pastel-man art-town profile wet-street sofa
+softshell art-cliffs garden site-polo grey-zip fleece grey-walk""".split()
+ALTS = {("collar" if n == "collar-wide" else n): a for n, a in ai_shots + ai_more + ai_art}
+assert sorted(DECK) == sorted(ALTS)
+
+
+def tint(path):
+    """A soft background colour taken from the strongest colour in a picture."""
+    with Image.open(ROOT / path) as im:
+        data = im.convert("RGB").resize((24, 24)).tobytes()
+    pixels = [data[i:i + 3] for i in range(0, len(data), 3)]
+    x = y = weight = sat = 0.0
+    for r, g, b in pixels:
+        h, sv, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        w = sv * sv * v
+        x += w * math.cos(h * math.tau)
+        y += w * math.sin(h * math.tau)
+        weight += w
+        sat += sv
+    sat /= len(pixels)
+    if sat < 0.14 or not weight:
+        return "#d8d3cb"
+    hue = (math.atan2(y, x) / math.tau) % 1
+    r, g, b = colorsys.hls_to_rgb(hue, 0.70, min(0.48, 0.18 + sat * 0.6))
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+
+deck = (
+    '<div class="deck"><div class="deck-stage" tabindex="0" role="group" aria-roledescription="carousel" '
+    f'aria-label="AI imagery, {len(DECK)} pictures. Swipe, drag or use the arrow keys to turn the deck." '
+    f'style="background-color:{tint("assets/ai-" + DECK[0] + ".jpg")}">'
+    + "".join(
+        img(f"ai-{n}", ALTS[n], f' draggable="false" data-bg="{tint(f"assets/ai-{n}.jpg")}"') for n in DECK
+    )
+    + '</div><button type="button" class="play deck-play">Pause</button></div>'
+)
 ai = (
-    shots(ai_shots)
-    + '<details class="extra"><summary>'
-    + f'<span class="shut">Show {len(ai_more) + len(ai_art)} more</span><span class="open">Show fewer</span></summary>'
-    + shots(ai_more) + shots(ai_art, "shots squares")
+    deck
+    + f'<details class="extra"><summary><span class="shut">See all {len(DECK)}</span><span class="open">Hide</span></summary>'
+    + shots(ai_shots + ai_more) + shots(ai_art, "shots squares")
     + "</details>"
 )
 
@@ -276,6 +316,13 @@ section h2{margin-bottom:20px;font-size:14px;line-height:1.3;font-weight:600;let
 .shots img{height:auto;aspect-ratio:3 / 4}
 .shots img.two{grid-column:span 2;aspect-ratio:3 / 2}
 .squares img{aspect-ratio:1}
+.deck{position:relative;margin:0 -16px}
+.deck-stage{position:relative;isolation:isolate;overflow:hidden;height:430px;transition:background-color .9s linear;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.deck-stage:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.deck-stage.grab{cursor:grabbing}
+.deck .deck-stage img{position:absolute;left:50%;top:40px;display:none;width:210px;height:280px;max-width:none;object-fit:cover;border-radius:14px;box-shadow:0 14px 34px rgba(20,16,12,0.3);-webkit-user-drag:none;background:#cfc8be}
+.deck:not(.live) .deck-stage img:first-child{display:block;transform:translateX(-50%)}
+.deck.live .deck-stage img.on{display:block}
 .extra summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;border-radius:100px;background:#f2f2f2;font-size:14px;font-weight:600;list-style:none;cursor:pointer}
 .extra summary::-webkit-details-marker{display:none}
 .extra summary:hover{background:#e8e8e8}
@@ -320,6 +367,7 @@ footer p{margin-top:20px;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter
 .shots{grid-template-columns:repeat(4,minmax(0,1fr))}
 .shots img.two{aspect-ratio:auto;height:0;min-height:100%}
 .squares{grid-template-columns:repeat(3,minmax(0,1fr))}
+.deck{margin:0 -32px}
 .list{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px}
 footer{padding-left:32px;padding-right:32px}
 }
@@ -479,6 +527,120 @@ JS = """
   toggle.addEventListener('click', function () { menu(sheet.hidden); });
   sheet.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { menu(false); toggle.focus(); } });
+
+  // The AI pictures: a fanned deck that circles past. Swipe or drag to spin it.
+  var deck = document.querySelector('.deck');
+  if (deck) (function () {
+    var table = deck.querySelector('.deck-stage');
+    var cards = Array.prototype.slice.call(table.querySelectorAll('img'));
+    var button = deck.querySelector('.deck-play');
+    var total = cards.length;
+    var SPEED = 0.4;                      // cards a second
+    var pos = 0, goal = null, speed = 0, raf = 0, then = 0;
+    var playing = !still.matches, near = false, down = null, dragging = false;
+    var radius, step, gap, reach, front = -1;
+    deck.classList.add('live');
+
+    function wrap(d) { return ((d + total / 2) % total + total) % total - total / 2; }
+    function label() { button.textContent = playing ? 'Pause' : 'Play'; }
+    function size() {
+      var wide = table.clientWidth;
+      var cw = Math.round(Math.max(170, Math.min(300, wide * 0.54)));
+      var ch = Math.round(cw * 4 / 3);
+      radius = Math.max(cw * 3.2, wide * 1.05);
+      gap = cw * 0.6;
+      step = gap / radius;
+      reach = Math.asin(Math.min(0.95, (wide / 2 + cw * 0.8) / radius)) + step;
+      table.style.height = (ch + 150) + 'px';
+      cards.forEach(function (c) { c.style.width = cw + 'px'; c.style.height = ch + 'px'; });
+    }
+    function draw() {
+      for (var i = 0; i < total; i++) {
+        var c = cards[i], d = wrap(i - pos), a = d * step;
+        if (Math.abs(a) > reach) { c.classList.remove('on'); continue; }
+        c.classList.add('on');
+        if (near) c.loading = 'eager';
+        var x = radius * Math.sin(a), y = radius * (1 - Math.cos(a));
+        var k = 1 - Math.min(Math.abs(d), 3) * 0.045;
+        c.style.transform = 'translate(-50%,0) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + a.toFixed(4) + 'rad) scale(' + k.toFixed(3) + ')';
+        c.style.zIndex = 2000 - Math.round(Math.abs(d) * 100);
+      }
+      var f = ((Math.round(pos) % total) + total) % total;
+      if (f !== front) { front = f; table.style.backgroundColor = cards[f].getAttribute('data-bg'); }
+    }
+    function frame(now) {
+      var dt = Math.min(0.05, Math.max(0, (now - then) / 1000));
+      then = now;
+      if (!dragging) {
+        if (goal !== null) {
+          pos += (goal - pos) * Math.min(1, dt * 7);
+          if (Math.abs(goal - pos) < 0.003) { pos = goal; goal = null; }
+          speed = 0;
+        } else {
+          speed += ((playing ? SPEED : 0) - speed) * Math.min(1, dt * 2);
+          pos += speed * dt;
+          // When it is not playing, settle with a card in the middle.
+          if (!playing && Math.abs(speed) < 0.6 && Math.abs(pos - Math.round(pos)) > 0.003) goal = Math.round(pos + speed * 0.3);
+        }
+      }
+      draw();
+      var moving = dragging || goal !== null || playing || Math.abs(speed) > 0.002;
+      raf = near && moving ? requestAnimationFrame(frame) : 0;
+    }
+    function wake() { if (!raf && near) { then = performance.now(); raf = requestAnimationFrame(frame); } }
+    function hold(to) { playing = false; goal = to; label(); wake(); }
+
+    table.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      down = { x: e.clientX, y: e.clientY, pos: pos, t: e.timeStamp, v: 0, card: cards.indexOf(e.target) };
+    });
+    table.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (!dragging) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+        dragging = true; goal = null; down.pos = pos + dx / gap;
+        table.classList.add('grab');
+        try { table.setPointerCapture(e.pointerId); } catch (err) {}
+        wake();
+      }
+      var next = down.pos - dx / gap, dt = Math.max(8, e.timeStamp - down.t) / 1000;
+      down.v = (next - pos) / dt;
+      down.t = e.timeStamp;
+      pos = next;
+      draw();
+    });
+    function lift(e, cancelled) {
+      if (!down) return;
+      if (dragging) {
+        speed = e.timeStamp - down.t < 120 ? Math.max(-7, Math.min(7, down.v)) : 0;
+      } else if (!cancelled && down.card > -1 && Math.abs(e.clientX - down.x) < 8 && Math.abs(e.clientY - down.y) < 8) {
+        // Tap a card to bring it to the front and hold it. Tap the front one to carry on.
+        var d = wrap(down.card - pos);
+        if (Math.abs(d) < 0.5 && !playing) { playing = true; goal = null; label(); } else hold(Math.round(pos + d));
+      }
+      down = null; dragging = false;
+      table.classList.remove('grab');
+      wake();
+    }
+    table.addEventListener('pointerup', function (e) { lift(e, false); });
+    table.addEventListener('pointercancel', function (e) { lift(e, true); });
+    table.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      hold(Math.round(goal === null ? pos : goal) + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    button.addEventListener('click', function () { playing = !playing; goal = null; label(); wake(); });
+    window.addEventListener('resize', function () { size(); draw(); });
+
+    label(); size(); draw();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (seen) {
+        near = seen[0].isIntersecting;
+        if (near) { draw(); wake(); }
+      }, { rootMargin: '500px 0px' }).observe(table);
+    } else { near = true; wake(); }
+  })();
 
   // Each film plays while it is on screen.
   Array.prototype.forEach.call(document.querySelectorAll('.film'), function (card) {
