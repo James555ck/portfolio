@@ -74,7 +74,7 @@ aspa_film = film_card(
 )
 brocton_film = film_card(
     "brocton-film",
-    "A silent animation of the Brocton mini mag: the pages swipe past from the cover, then all of them drift together as a wall",
+    "A silent animation of the Brocton mini mag: from the cover it pulls back to a moving wall of all the pages",
     "Brocton mini mag", "Social", "#17110d", tall=True,
 )
 
