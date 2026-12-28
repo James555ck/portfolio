@@ -49,15 +49,33 @@ def section(ident, title, inner):
 clothing = '<p class="statement">Garments, suppliers and decoration.</p>'
 
 # Design
-film = (
-    '<figure class="card wide film">'
-    '<div class="art">'
-    '<video id="film" muted loop playsinline preload="none" poster="assets/brochure-film.jpg" width="1920" height="1080" '
-    'aria-label="A silent film of the Cottonridge 2027 brochure: pages circle the title, then the three ranges and three open spreads">'
-    '<source src="assets/brochure-film.mp4" type="video/mp4"></video>'
-    '<button type="button" id="play" class="play">Play film</button>'
-    "</div>"
-    '<figcaption class="meta"><h3>Cottonridge</h3><p>Trade brochure 2027</p></figcaption></figure>'
+def film_card(src, label, name, line, back, tall=False, poster=None):
+    shape, width, height = ("art tall", 1200, 1500) if tall else ("art", 1920, 1080)
+    return (
+        f'<figure class="card {"" if tall else "wide "}film">'
+        f'<div class="{shape}" style="background:{back}">'
+        f'<video muted loop playsinline preload="none" poster="assets/{poster or src}.jpg" width="{width}" height="{height}" aria-label="{label}">'
+        f'<source src="assets/{src}.mp4" type="video/mp4"></video>'
+        '<button type="button" class="play">Play film</button>'
+        "</div>"
+        f'<figcaption class="meta"><h3>{name}</h3><p>{line}</p></figcaption></figure>'
+    )
+
+
+film = film_card(
+    "brochure-film",
+    "A silent film of the Cottonridge 2027 brochure: pages circle the title, then the three ranges and three open spreads",
+    "Cottonridge", "Trade brochure 2027", "#f1efea",
+)
+aspa_film = film_card(
+    "aspa-film",
+    "A silent film of the aspa website design: the home page, the Moxies, the watch builder, the lookbook and the phone screens",
+    "aspa", "Brand and website", "#4f8b7d", tall=True, poster="aspa",
+)
+brocton_film = film_card(
+    "brocton-film",
+    "A silent animation of the Brocton mini mag: the pages swipe past from the cover, then all of them drift together as a wall",
+    "Brocton mini mag", "Social", "#17110d", tall=True,
 )
 
 photos = [
@@ -93,10 +111,8 @@ design = (
     '<div class="grid">'
     + film
     + card(advocate, "Cottonridge", "Advocate programme", wide=True)
-    + card(art(img("aspa", "The aspa logo in white on verdigris green"), "tall"),
-           "aspa", "Brand identity")
-    + card(art(img("brocton", "Four pages from the Brocton mini mag: cover, bees, horse riders and trail signs"), "tall"),
-           "Brocton mini mag", "Social")
+    + aspa_film
+    + brocton_film
     + card(
         art(
             img("ai-washed", "Washed hoodies and tees floating against a blue sky, generated with AI")
@@ -215,8 +231,8 @@ section h2{margin-bottom:20px;font-size:14px;line-height:1.3;font-weight:600;let
 .bts img{height:auto;aspect-ratio:2 / 3}
 .bts img:first-child{grid-column:1 / -1}
 .band{aspect-ratio:4 / 5}
-.film .art{background:#f1efea}
 .film video{width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}
+.film .tall video{height:100%;aspect-ratio:4 / 5}
 .play{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 18px;border:0;border-radius:100px;background:rgba(20,20,20,0.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffffff;font:500 14px 'Inter Tight',Helvetica,Arial,sans-serif;cursor:pointer}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:44px;list-style:none}
 .list li{padding:8px 0;font-size:13px;font-weight:500}
@@ -402,22 +418,24 @@ JS = """
   sheet.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { menu(false); toggle.focus(); } });
 
-  // The film plays while it is on screen.
-  var film = document.getElementById('film');
-  var play = document.getElementById('play');
-  var paused = still.matches;
-  function label() { play.textContent = film.paused ? 'Play film' : 'Pause film'; }
-  function go() { var p = film.play(); if (p) p.catch(label); }
-  film.addEventListener('play', label);
-  film.addEventListener('pause', label);
-  play.addEventListener('click', function () {
-    if (film.paused) { paused = false; go(); } else { paused = true; film.pause(); }
+  // Each film plays while it is on screen.
+  Array.prototype.forEach.call(document.querySelectorAll('.film'), function (card) {
+    var film = card.querySelector('video');
+    var play = card.querySelector('.play');
+    var paused = still.matches;
+    function label() { play.textContent = film.paused ? 'Play film' : 'Pause film'; }
+    function go() { var p = film.play(); if (p) p.catch(label); }
+    film.addEventListener('play', label);
+    film.addEventListener('pause', label);
+    play.addEventListener('click', function () {
+      if (film.paused) { paused = false; go(); } else { paused = true; film.pause(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (seen) {
+        if (seen[0].isIntersecting) { if (!paused) go(); } else { film.pause(); }
+      }, { threshold: 0.35 }).observe(film);
+    }
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (seen) {
-      if (seen[0].isIntersecting) { if (!paused) go(); } else { film.pause(); }
-    }, { threshold: 0.35 }).observe(film);
-  }
 })();
 """
 
