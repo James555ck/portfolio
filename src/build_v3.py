@@ -107,22 +107,29 @@ behind = [
 ]
 bts = art("".join(img(f"bts-{i}", a) for i, a in enumerate(behind, 1)), "bts")
 
+ai_shots = [
+    ("farm", "A man in a black polo and two tone shorts standing in a farm field"),
+    ("collar", "Close up of the collar on a black polo"),
+    ("farm-crouch", "The same man crouching in the field in wellies, with Prostar set down the side"),
+    ("grey-hood", "Close up of the hood and stitching on a grey hoodie"),
+    ("street", "A man in a washed teal sweatshirt on a street with a tram behind"),
+    ("sea", "A man in a black polo and pale trousers on rocks by the sea"),
+    ("cafe", "A woman in a cream hoodie leaning on a wall beside a cafe table"),
+    ("red-polo", "A man in a red polo and sunglasses, arms folded, by a white wall"),
+    ("van", "A man in a sage green hoodie beside a camper van on the coast"),
+    ("profile", "A man in a black polo seen in profile against the sea"),
+    ("site", "A man in a hard hat and black quarter zip on a building site"),
+    ("sage", "A woman in a sage zip hoodie against a mustard wall"),
+]
+ai = art("".join(img(f"ai-{n}", a) for n, a in ai_shots), "shots")
+
 design = (
     '<div class="grid">'
     + film
     + card(advocate, "Cottonridge", "Advocate programme", wide=True)
     + aspa_film
     + brocton_film
-    + card(
-        art(
-            img("ai-washed", "Washed hoodies and tees floating against a blue sky, generated with AI")
-            + img("ai-hoodie", "A woman in a grey hoodie on a plain studio background")
-            + img("ai-cuff", "Close up of a black sweatshirt cuff and a hand against grey jeans"),
-            "trio",
-        ),
-        "AI imagery", "Where a shoot isn&rsquo;t realistic",
-        wide=True,
-    )
+    + card(ai, "AI imagery", "Where a shoot isn&rsquo;t realistic", wide=True)
     + card(photography, "Photography", "Fujifilm X-T4", wide=True)
     + card(bts, "Behind the scenes", "Studio shoot", wide=True)
     + "</div>"
@@ -221,8 +228,8 @@ section h2{margin-bottom:20px;font-size:14px;line-height:1.3;font-weight:600;let
 .tall{aspect-ratio:4 / 5}
 .screen{aspect-ratio:3 / 2}
 .screen img{object-fit:contain}
-.trio{display:flex;gap:4px;background:none}
-.trio img{flex:1 1 0;min-width:0;height:auto;aspect-ratio:4 / 5}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
+.shots img{height:auto;aspect-ratio:3 / 4}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
 .photos img{height:auto;aspect-ratio:2 / 3}
 .pages{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:none}
@@ -257,7 +264,7 @@ footer p{margin-top:20px;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter
 .bts img:first-child{grid-column:auto}
 .screen.art{aspect-ratio:3 / 2}
 .band{aspect-ratio:21 / 9}
-.trio img{aspect-ratio:4 / 5;max-height:70vh}
+.shots{grid-template-columns:repeat(4,minmax(0,1fr))}
 .list{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px}
 footer{padding-left:32px;padding-right:32px}
 }
